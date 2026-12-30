@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ancient Language Compendium — Alagaësia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      color: #f2f2f2;
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #141619;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 78% 35%, rgba(210, 215, 224, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 48% 85%, rgba(255, 255, 255, 0.08) 0%, transparent 42%),
+        linear-gradient(160deg, #0c0d10 0%, #1d2025 48%, #0f1114 100%);
+      background-attachment: fixed;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .topbar a {
+      color: #e6e6e6;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      background: rgba(18, 20, 24, 0.72);
+    }
+
+    .topbar a:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #c8ccd2;
+      margin: 0 0 20px;
+      font-size: 0.98rem;
+    }
+
+    .alpha-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .alpha-nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(16, 18, 22, 0.7);
+    }
+
+    .alpha-nav a:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    table.lexicon {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+      background: rgba(17, 19, 23, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    table.lexicon th.letter-row {
+      text-align: left;
+      font-size: 1.25rem;
+      padding: 10px 14px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    table.lexicon th.col-head {
+      text-align: left;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      color: #d2d6dc;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    table.lexicon td {
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      vertical-align: top;
+    }
+
+    table.lexicon tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.lexicon td.word {
+      width: 34%;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    table.lexicon td.meaning {
+      color: #dfe2e7;
+    }
+
+    .top-link {
+      display: inline-block;
+      margin-top: -18px;
+      margin-bottom: 26px;
+      color: #cfd3da;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .top-link:hover {
+      color: #ffffff;
+    }
+	.back-btn {
+  display: inline-block;
+  margin-top: -8px;
+  margin-bottom: 10px;
+  margin-left: -4px;
+  padding: 5px 11px;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(16, 18, 22, 0.78);
+  font-size: 0.92rem;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+}
+  </style>
+</head>
+<body id="top">
+  <div class="wrap">
+    <h1>Ancient Language Compendium</h1>
+    <p class="subtitle">Alphabetical A–Z Lexicon</p>
+	<a class="back-btn" href="Welcome to Alagaesia.html">← Back to Alagaësia</a>
+
+    <nav class="alpha-nav" aria-label="Alphabet index">
+      <a href="#sec-A">A</a><a href="#sec-B">B</a><a href="#sec-C">C</a><a href="#sec-D">D</a>
+      <a href="#sec-E">E</a><a href="#sec-F">F</a><a href="#sec-G">G</a><a href="#sec-H">H</a>
+      <a href="#sec-I">I</a><a href="#sec-J">J</a><a href="#sec-K">K</a><a href="#sec-L">L</a>
+      <a href="#sec-M">M</a><a href="#sec-N">N</a><a href="#sec-O">O</a><a href="#sec-P">P</a>
+      <a href="#sec-R">R</a><a href="#sec-S">S</a><a href="#sec-T">T</a><a href="#sec-U">U</a>
+      <a href="#sec-V">V</a><a href="#sec-W">W</a><a href="#sec-Y">Y</a><a href="#sec-Z">Z</a>
+    </nav>
+
+    <!-- A -->
+    <table class="lexicon" id="sec-A">
+      <tr><th class="letter-row" colspan="2">A</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">abr</td><td class="meaning">of; from</td></tr>
+      <tr><td class="word">adurna</td><td class="meaning">water</td></tr>
+      <tr><td class="word">Agaeti Blödhren</td><td class="meaning">Blood-oath Celebration; held once a century to honor the original pact between elves and dragons</td></tr>
+      <tr><td class="word">ai</td><td class="meaning">of; to</td></tr>
+      <tr><td class="word">Aiedail</td><td class="meaning">the morning star</td></tr>
+      <tr><td class="word">álfya</td><td class="meaning">elves (plural of álfa)</td></tr>
+      <tr><td class="word">álfa-kona</td><td class="meaning">elf woman</td></tr>
+      <tr><td class="word">Álfakyn</td><td class="meaning">the race of elves</td></tr>
+      <tr><td class="word">Álfa</td><td class="meaning">elf</td></tr>
+      <tr><td class="word">Álvandr</td><td class="meaning">an organization of elves dedicated to the preservation of their songs and poems</td></tr>
+      <tr><td class="word">an</td><td class="meaning">a; an</td></tr>
+      <tr><td class="word">Andlát</td><td class="meaning">death</td></tr>
+      <tr><td class="word">aptr</td><td class="meaning">backward</td></tr>
+      <tr><td class="word">Arget</td><td class="meaning">silver</td></tr>
+      <tr><td class="word">Argetlam</td><td class="meaning">Silver Hand</td></tr>
+      <tr><td class="word">atra</td><td class="meaning">may; let</td></tr>
+      <tr><td class="word">audr</td><td class="meaning">up</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- B -->
+    <table class="lexicon" id="sec-B">
+      <tr><th class="letter-row" colspan="2">B</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">Berundal</td><td class="meaning">Berundal (proper name)</td></tr>
+      <tr><td class="word">Bjartskular</td><td class="meaning">Brightscales</td></tr>
+      <tr><td class="word">Blödhren</td><td class="meaning">blood-oath</td></tr>
+      <tr><td class="word">blöthr</td><td class="meaning">halt; stop</td></tr>
+      <tr><td class="word">böllr</td><td class="meaning">a round object; an orb</td></tr>
+      <tr><td class="word">Brakka</td><td class="meaning">reduce</td></tr>
+      <tr><td class="word">brisingr</td><td class="meaning">fire</td></tr>
+      <tr><td class="word">brunhvitr</td><td class="meaning">white-browed</td></tr>
+      <tr><td class="word">Burthro</td><td class="meaning">born</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- C -->
+    <table class="lexicon" id="sec-C">
+      <tr><th class="letter-row" colspan="2">C</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">Chetowá</td><td class="meaning">mourning sage</td></tr>
+      <tr><td class="word">com</td><td class="meaning">with</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- D -->
+    <table class="lexicon" id="sec-D">
+      <tr><th class="letter-row" colspan="2">D</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">Dagshelgr</td><td class="meaning">Hallowed Day</td></tr>
+      <tr><td class="word">dauthdaert</td><td class="meaning">Death Spear; name given to the lances the elves made for killing dragons</td></tr>
+      <tr><td class="word">dauthleikr</td><td class="meaning">death-bringing; mortal</td></tr>
+      <tr><td class="word">Deloi</td><td class="meaning">Earth</td></tr>
+      <tr><td class="word">deloi</td><td class="meaning">a green-leafed plant with purple flowers</td></tr>
+      <tr><td class="word">deyja</td><td class="meaning">die</td></tr>
+      <tr><td class="word">Domia</td><td class="meaning">Dominance</td></tr>
+      <tr><td class="word">drahtr</td><td class="meaning">pull</td></tr>
+      <tr><td class="word">dras</td><td class="meaning">city</td></tr>
+      <tr><td class="word">draumr</td><td class="meaning">dream</td></tr>
+      <tr><td class="word">dröttning</td><td class="meaning">queen</td></tr>
+      <tr><td class="word">dröttningu</td><td class="meaning">princess; roughly, not an exact translation</td></tr>
+      <tr><td class="word">du</td><td class="meaning">the; to</td></tr>
+      <tr><td class="word">Du Eld Draumar</td><td class="meaning">The Old Dreamers</td></tr>
+      <tr><td class="word">Du Fells Nángoröth</td><td class="meaning">The Blasted Mountains</td></tr>
+      <tr><td class="word">Du Fyrn Skulblaka</td><td class="meaning">The Dragon War</td></tr>
+      <tr><td class="word">Du Namar Aurboda</td><td class="meaning">The Banishing of the Names</td></tr>
+      <tr><td class="word">Du Silbena Datia</td><td class="meaning">The Sighing Miss; a poem song</td></tr>
+      <tr><td class="word">Du Sundavar Freohr</td><td class="meaning">Death of the Shadows</td></tr>
+      <tr><td class="word">Du Völler Eldrvarya</td><td class="meaning">The Burning Plains</td></tr>
+      <tr><td class="word">Du Vrangr Gata</td><td class="meaning">The Wandering Path</td></tr>
+      <tr><td class="word">Du Weldenvarden</td><td class="meaning">The Guarding Forest</td></tr>
+      <tr><td class="word">dvergar</td><td class="meaning">dwarves</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- E -->
+    <table class="lexicon" id="sec-E">
+      <tr><th class="letter-row" colspan="2">E</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">ebrithil</td><td class="meaning">master</td></tr>
+      <tr><td class="word">edtha</td><td class="meaning">touch; reach</td></tr>
+      <tr><td class="word">edur</td><td class="meaning">a tor or prominence</td></tr>
+      <tr><td class="word">einar</td><td class="meaning">word; oath</td></tr>
+      <tr><td class="word">einradhin</td><td class="meaning">oath-bound; pledge</td></tr>
+      <tr><td class="word">eitha</td><td class="meaning">go; leave</td></tr>
+      <tr><td class="word">eka</td><td class="meaning">I</td></tr>
+      <tr><td class="word">eld</td><td class="meaning">from; away (as in warded from)</td></tr>
+      <tr><td class="word">elda</td><td class="meaning">a gender-neutral honorific of great praise</td></tr>
+      <tr><td class="word">Eldunarí</td><td class="meaning">the heart of hearts; the gemlike stone wherein a dragon can store its consciousness</td></tr>
+      <tr><td class="word">Elrun</td><td class="meaning">thank</td></tr>
+      <tr><td class="word">entha</td><td class="meaning">still</td></tr>
+      <tr><td class="word">Eom</td><td class="meaning">of; from</td></tr>
+      <tr><td class="word">Erídar</td><td class="meaning">the flameless lanterns both the elves and the dwarves use; named after the elf who invented them</td></tr>
+      <tr><td class="word">esterní</td><td class="meaning">good fortune</td></tr>
+      <tr><td class="word">evarínya</td><td class="meaning">stars</td></tr>
+      <tr><td class="word">eyddr</td><td class="meaning">empty</td></tr>
+      <tr><td class="word">eyreya</td><td class="meaning">ears</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- F -->
+    <table class="lexicon" id="sec-F">
+      <tr><th class="letter-row" colspan="2">F</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">fairth</td><td class="meaning">a picture taken by magical means</td></tr>
+      <tr><td class="word">fin</td><td class="meaning">find</td></tr>
+      <tr><td class="word">finiarel</td><td class="meaning">an honorific for a young man of great promise</td></tr>
+      <tr><td class="word">firthren</td><td class="meaning">liquid</td></tr>
+      <tr><td class="word">flauga</td><td class="meaning">scale; carry</td></tr>
+      <tr><td class="word">flautja</td><td class="meaning">for; on account of</td></tr>
+      <tr><td class="word">flautr</td><td class="meaning">water</td></tr>
+      <tr><td class="word">flutningr</td><td class="meaning">fly</td></tr>
+      <tr><td class="word">forn</td><td class="meaning">float</td></tr>
+      <tr><td class="word">fra</td><td class="meaning">from</td></tr>
+      <tr><td class="word">fram</td><td class="meaning">forward</td></tr>
+      <tr><td class="word">fricai</td><td class="meaning">friend</td></tr>
+      <tr><td class="word">Fricai Andlát</td><td class="meaning">death friend; a poisonous mushroom</td></tr>
+      <tr><td class="word">fyrn</td><td class="meaning">war; ancient conflict</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- G -->
+    <table class="lexicon" id="sec-G">
+      <tr><th class="letter-row" colspan="2">G</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">Gala</td><td class="meaning">sing</td></tr>
+      <tr><td class="word">gánga</td><td class="meaning">go</td></tr>
+      <tr><td class="word">Garjzla</td><td class="meaning">light</td></tr>
+      <tr><td class="word">Gath</td><td class="meaning">unite</td></tr>
+      <tr><td class="word">gedwëy</td><td class="meaning">shining</td></tr>
+      <tr><td class="word">Gëuloth</td><td class="meaning">dull</td></tr>
+      <tr><td class="word">gnífr</td><td class="meaning">knife</td></tr>
+      <tr><td class="word">grind</td><td class="meaning">gate</td></tr>
+      <tr><td class="word">guliä</td><td class="meaning">luck</td></tr>
+      <tr><td class="word">guta</td><td class="meaning">path; way</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- H -->
+    <table class="lexicon" id="sec-H">
+      <tr><th class="letter-row" colspan="2">H</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">Haldthin</td><td class="meaning">thornapple</td></tr>
+      <tr><td class="word">halft</td><td class="meaning">fork; half</td></tr>
+      <tr><td class="word">heill</td><td class="meaning">healthy; whole</td></tr>
+      <tr><td class="word">Helgrind</td><td class="meaning">The Gates of Death</td></tr>
+      <tr><td class="word">hjarta</td><td class="meaning">heart</td></tr>
+      <tr><td class="word">hlaupa</td><td class="meaning">run</td></tr>
+      <tr><td class="word">hljödhr</td><td class="meaning">silent</td></tr>
+      <tr><td class="word">holdr</td><td class="meaning">hold; keep</td></tr>
+      <tr><td class="word">hórna</td><td class="meaning">hear</td></tr>
+      <tr><td class="word">hórnya</td><td class="meaning">listeners</td></tr>
+      <tr><td class="word">Hrothgar</td><td class="meaning">Hrothgar (proper name)</td></tr>
+      <tr><td class="word">huildar</td><td class="meaning">holds; binds</td></tr>
+      <tr><td class="word">hvitra</td><td class="meaning">whiten</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- I -->
+    <table class="lexicon" id="sec-I">
+      <tr><th class="letter-row" colspan="2">I</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">iet</td><td class="meaning">my; hand</td></tr>
+      <tr><td class="word">ignasia</td><td class="meaning">palm</td></tr>
+      <tr><td class="word">ilf</td><td class="meaning">if</td></tr>
+      <tr><td class="word">ilian</td><td class="meaning">happiness</td></tr>
+      <tr><td class="word">ilumëo</td><td class="meaning">truth</td></tr>
+      <tr><td class="word">Indlvarn</td><td class="meaning">a certain type of pairing between a Rider and dragon</td></tr>
+      <tr><td class="word">islingr</td><td class="meaning">light-bringer; illuminator</td></tr>
+      <tr><td class="word">istalrí</td><td class="meaning">fire; flame</td></tr>
+      <tr><td class="word">ithring</td><td class="meaning">freedom</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- J -->
+    <table class="lexicon" id="sec-J">
+      <tr><th class="letter-row" colspan="2">J</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">jierda</td><td class="meaning">break; hit</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- K -->
+    <table class="lexicon" id="sec-K">
+      <tr><th class="letter-row" colspan="2">K</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">kalfya</td><td class="meaning">calves</td></tr>
+      <tr><td class="word">knífr</td><td class="meaning">knife</td></tr>
+      <tr><td class="word">kodthr</td><td class="meaning">catch</td></tr>
+      <tr><td class="word">kona</td><td class="meaning">woman</td></tr>
+      <tr><td class="word">könungr</td><td class="meaning">king</td></tr>
+      <tr><td class="word">Kuldr</td><td class="meaning">gold</td></tr>
+      <tr><td class="word">kverst</td><td class="meaning">cut</td></tr>
+      <tr><td class="word">Kvetha</td><td class="meaning">greetings</td></tr>
+      <tr><td class="word">kveykva</td><td class="meaning">lightning</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- L -->
+    <table class="lexicon" id="sec-L">
+      <tr><th class="letter-row" colspan="2">L</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">ládrin</td><td class="meaning">open</td></tr>
+      <tr><td class="word">lam</td><td class="meaning">hand; my</td></tr>
+      <tr><td class="word">lámarae</td><td class="meaning">a fabric made by cross-weaving wool and nettle threads; similar in construction to linsey-woolsey, but of higher quality</td></tr>
+      <tr><td class="word">laufsbládar</td><td class="meaning">leaves</td></tr>
+      <tr><td class="word">Lethrblaka</td><td class="meaning">leather-flapper; bat; Ra'zac mount</td></tr>
+      <tr><td class="word">letta</td><td class="meaning">stop</td></tr>
+      <tr><td class="word">Liduen Kvaedhí</td><td class="meaning">Poetic Script</td></tr>
+      <tr><td class="word">lífa</td><td class="meaning">live</td></tr>
+      <tr><td class="word">ljóthsa</td><td class="meaning">light</td></tr>
+      <tr><td class="word">loivissa</td><td class="meaning">a blue, deep-throated lily that grows in the Empire</td></tr>
+      <tr><td class="word">lyftha</td><td class="meaning">lift</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- M -->
+    <table class="lexicon" id="sec-M">
+      <tr><th class="letter-row" colspan="2">M</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">maela</td><td class="meaning">quiet</td></tr>
+      <tr><td class="word">malthinae</td><td class="meaning">bind; orb</td></tr>
+      <tr><td class="word">mor'ranr</td><td class="meaning">peace</td></tr>
+      <tr><td class="word">motl</td><td class="meaning">change</td></tr>
+      <tr><td class="word">Murtagh</td><td class="meaning">Murtagh (proper name)</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- N -->
+    <table class="lexicon" id="sec-N">
+      <tr><th class="letter-row" colspan="2">N</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">naina</td><td class="meaning">make bright</td></tr>
+      <tr><td class="word">nalgask</td><td class="meaning">a mixture of beeswax and hazelnut oil used to moisten the skin</td></tr>
+      <tr><td class="word">néiat</td><td class="meaning">not</td></tr>
+      <tr><td class="word">nen</td><td class="meaning">as; like</td></tr>
+      <tr><td class="word">nosu</td><td class="meaning">us</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- O -->
+    <table class="lexicon" id="sec-O">
+      <tr><th class="letter-row" colspan="2">O</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">ono</td><td class="meaning">you</td></tr>
+      <tr><td class="word">onr</td><td class="meaning">your</td></tr>
+      <tr><td class="word">orothrim</td><td class="meaning">the fool's wisdom </td></tr>
+      <tr><td class="word">orya</td><td class="meaning">arrows</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- P -->
+    <table class="lexicon" id="sec-P">
+      <tr><th class="letter-row" colspan="2">P</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">pömnuria</td><td class="meaning">my (formal)</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- R -->
+    <table class="lexicon" id="sec-R">
+      <tr><th class="letter-row" colspan="2">R</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">raehta</td><td class="meaning">right</td></tr>
+      <tr><td class="word">rauthr</td><td class="meaning">misfortune</td></tr>
+      <tr><td class="word">reisa</td><td class="meaning">raise; lift</td></tr>
+      <tr><td class="word">rïsa</td><td class="meaning">rise</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- S -->
+    <table class="lexicon" id="sec-S">
+      <tr><th class="letter-row" colspan="2">S</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">seithr</td><td class="meaning">witch</td></tr>
+      <tr><td class="word">sem</td><td class="meaning">that; which</td></tr>
+      <tr><td class="word">sharjalví</td><td class="meaning">life; move</td></tr>
+      <tr><td class="word">Shur'tugal</td><td class="meaning">Dragon Rider</td></tr>
+      <tr><td class="word">sitja</td><td class="meaning">stay; sit</td></tr>
+      <tr><td class="word">skóliro</td><td class="meaning">shielded</td></tr>
+      <tr><td class="word">skölir</td><td class="meaning">shield</td></tr>
+      <tr><td class="word">skul</td><td class="meaning">shall; will</td></tr>
+      <tr><td class="word">skulblaka</td><td class="meaning">dragon; literally scale-flapper</td></tr>
+      <tr><td class="word">slytha</td><td class="meaning">sleep</td></tr>
+      <tr><td class="word">stenr</td><td class="meaning">stone</td></tr>
+      <tr><td class="word">sverdar</td><td class="meaning">swords</td></tr>
+      <tr><td class="word">sving</td><td class="meaning">turn</td></tr>
+      <tr><td class="word">svit-kona</td><td class="meaning">a formal honorific for an elf woman of great wisdom</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- T -->
+    <table class="lexicon" id="sec-T">
+      <tr><th class="letter-row" colspan="2">T</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">talos</td><td class="meaning">a cactus found near Helgrind</td></tr>
+      <tr><td class="word">tauthr</td><td class="meaning">follow</td></tr>
+      <tr><td class="word">thae</td><td class="meaning">this</td></tr>
+      <tr><td class="word">thaefathan</td><td class="meaning">thicken</td></tr>
+      <tr><td class="word">thar</td><td class="meaning">there</td></tr>
+      <tr><td class="word">thelduin</td><td class="meaning">fortune; fate</td></tr>
+      <tr><td class="word">thoma</td><td class="meaning">stop; halt</td></tr>
+      <tr><td class="word">thornessa</td><td class="meaning">fork; prong</td></tr>
+      <tr><td class="word">Thorta</td><td class="meaning">speak</td></tr>
+      <tr><td class="word">thraka</td><td class="meaning">seize; hold</td></tr>
+      <tr><td class="word">thrifa</td><td class="meaning">seize</td></tr>
+      <tr><td class="word">thrysta</td><td class="meaning">thrust; compress</td></tr>
+      <tr><td class="word">Thverr</td><td class="meaning">traverse</td></tr>
+      <tr><td class="word">Togira Ikonoka</td><td class="meaning">the Cripple Who Is Whole</td></tr>
+      <tr><td class="word">tuatha</td><td class="meaning">tempering</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- U -->
+    <table class="lexicon" id="sec-U">
+      <tr><th class="letter-row" colspan="2">U</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">un</td><td class="meaning">and</td></tr>
+      <tr><td class="word">undir</td><td class="meaning">below; under</td></tr>
+      <tr><td class="word">unin</td><td class="meaning">in; into</td></tr>
+      <tr><td class="word">Urû'baen</td><td class="meaning">Place of Sorrow; capital of the Empire</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- V -->
+    <table class="lexicon" id="sec-V">
+      <tr><th class="letter-row" colspan="2">V</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">Vaer Ethilnadras</td><td class="meaning">a brown, free-floating seaweed with gas-filled bladders along the joints of its branching stem</td></tr>
+      <tr><td class="word">vaetna</td><td class="meaning">scatter; dispel</td></tr>
+      <tr><td class="word">vakna</td><td class="meaning">awaken</td></tr>
+      <tr><td class="word">valdr</td><td class="meaning">ruler</td></tr>
+      <tr><td class="word">vandr</td><td class="meaning">ill-marked; wandering</td></tr>
+      <tr><td class="word">vanyalí</td><td class="meaning">magic; spell</td></tr>
+      <tr><td class="word">varda</td><td class="meaning">watch; guard</td></tr>
+      <tr><td class="word">Varden</td><td class="meaning">the Warders</td></tr>
+      <tr><td class="word">vardo</td><td class="meaning">warded</td></tr>
+      <tr><td class="word">vëoht</td><td class="meaning">slow</td></tr>
+      <tr><td class="word">verma</td><td class="meaning">heat (verb)</td></tr>
+      <tr><td class="word">vindr</td><td class="meaning">wind; air</td></tr>
+      <tr><td class="word">vodhr</td><td class="meaning">a male honorific suffix of middling praise; attached with a hyphen</td></tr>
+      <tr><td class="word">vöndr</td><td class="meaning">a thin, straight stick</td></tr>
+      <tr><td class="word">vrangr</td><td class="meaning">awry; wandering</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- W -->
+    <table class="lexicon" id="sec-W">
+      <tr><th class="letter-row" colspan="2">W</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">Waíse</td><td class="meaning">be</td></tr>
+      <tr><td class="word">weohnata</td><td class="meaning">wish; will</td></tr>
+      <tr><td class="word">wiol</td><td class="meaning">for</td></tr>
+      <tr><td class="word">Wyrda</td><td class="meaning">Fate</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- Y -->
+    <table class="lexicon" id="sec-Y">
+      <tr><th class="letter-row" colspan="2">Y</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">yawë</td><td class="meaning">a bond of trust</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+
+    <!-- Z -->
+    <table class="lexicon" id="sec-Z">
+      <tr><th class="letter-row" colspan="2">Z</th></tr>
+      <tr><th class="col-head">Word</th><th class="col-head">Meaning</th></tr>
+      <tr><td class="word">Zar'roc</td><td class="meaning">misery; sword name</td></tr>
+    </table>
+    <a class="top-link" href="#top">↑ Back to top</a>
+  </div>
+</body>
+</html>
