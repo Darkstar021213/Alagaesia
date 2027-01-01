@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Words of Alagaësia</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #f5f6f8;
+      --muted: rgba(245, 246, 248, 0.82);
+      --line: rgba(255, 255, 255, 0.42);
+      --line-strong: #ffffff;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: #05060a;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+    }
+
+    /* Full-bleed orbital backdrop image */
+    .bg-img {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 1;
+      filter: brightness(1.2) contrast(1.1);
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(5, 6, 10, 0.25) 0%,
+        rgba(5, 6, 10, 0) 48%,
+        rgba(5, 6, 10, 0.42) 100%
+      );
+    }
+
+    /* Top corner utility bars */
+    .corner-widget {
+      position: fixed;
+      top: 16px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .corner-left {
+      left: 18px;
+      align-items: flex-start;
+    }
+
+    .corner-right {
+      right: 18px;
+      align-items: flex-end;
+    }
+
+    .about-btn {
+      padding: 7px 14px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .about-btn:hover,
+    .about-btn:focus-visible,
+    .about-btn[aria-expanded="true"] {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    /* Showy dark plaque for What Is This Game? */
+    /* Rich metallic gold frame around a dark inner button */
+    .pitch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      background:
+        linear-gradient(#05060a, #05060a) padding-box,
+        linear-gradient(
+          135deg,
+          #fff2bd 0%,
+          #d4a338 28%,
+          #8c6215 55%,
+          #f3d57b 80%,
+          #b88725 100%
+        ) border-box;
+      border: 6px solid transparent;
+      outline: 1px solid rgba(243, 213, 123, 0.55);
+      box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.9),
+        0 8px 26px rgba(0, 0, 0, 0.8),
+        0 0 14px rgba(212, 163, 56, 0.22);
+      color: #fff6d6;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: normal;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .pitch-btn:hover,
+    .pitch-btn:focus-visible,
+    .pitch-btn[aria-expanded="true"] {
+      background:
+        linear-gradient(
+          135deg,
+          #fff2bd 0%,
+          #d4a338 45%,
+          #f3d57b 100%
+        ) padding-box,
+        linear-gradient(
+          135deg,
+          #fff6d6,
+          #b88725
+        ) border-box;
+      color: #05060a;
+      box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.85),
+        0 0 18px rgba(243, 213, 123, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .pitch-icon {
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    /* Shared dropdown panel styling */
+    .panel {
+      display: none;
+      width: min(410px, calc(100vw - 36px));
+      max-height: min(72vh, 520px);
+      overflow-y: auto;
+      padding: 18px 20px;
+      background: rgba(5, 6, 10, 0.96);
+      border: 1px solid var(--line-strong);
+      color: #e6e9ef;
+      font-size: 0.88rem;
+      line-height: 1.62;
+      text-align: left;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+    }
+
+    .panel.is-open {
+      display: block;
+    }
+
+    .panel h2 {
+      font-size: 0.95rem;
+      font-weight: normal;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .panel p + p {
+      margin-top: 10px;
+    }
+
+    .panel strong {
+      color: #ffffff;
+    }
+
+    .panel-sign {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-style: italic;
+      text-align: right;
+    }
+
+    /* Main full-height stage keeping quote anchored at the bottom */
+    .hub-stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      padding: 80px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hub-spacer {
+      height: 1px;
+      width: 100%;
+    }
+
+    .hub {
+      width: min(600px, 100%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    h1 {
+      font-weight: normal;
+      font-size: clamp(2.1rem, 5.8vw, 3.8rem);
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 28px;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Three centered option boxes: black bg + white text -> white bg + black text */
+    .menu-stack {
+      width: min(380px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .menu-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 18px;
+      background-color: #000000;
+      color: #ffffff;
+      border: 1px solid var(--line-strong);
+      text-decoration: none;
+      font-size: 1.04rem;
+      letter-spacing: 0.03em;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-box:hover,
+    .menu-box:focus-visible,
+    .menu-box.is-active {
+      background-color: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Bottom hollow sky quote */
+    .page-footer {
+      width: min(560px, 100%);
+      padding-top: 28px;
+      text-align: center;
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(245, 246, 248, 0.85);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    @media (max-width: 600px) {
+      .corner-widget {
+        top: 12px;
+      }
+
+      .corner-left {
+        left: 12px;
+      }
+
+      .corner-right {
+        right: 12px;
+      }
+
+      .about-btn {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+
+      .pitch-btn {
+        padding: 7px 12px;
+        font-size: 0.72rem;
+        letter-spacing: 0.09em;
+      }
+
+      .panel {
+        width: calc(100vw - 24px);
+      }
+
+      .hub-stage {
+        padding: 84px 16px 20px;
+      }
+
+      .menu-stack {
+        width: 100%;
+        max-width: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img
+    class="bg-img"
+    src="bg.jpg"
+    alt=""
+    aria-hidden="true"
+    onerror="if (!this.dataset.triedAlt) { this.dataset.triedAlt = '1'; this.src = 'bg_2.jpg'; } else { this.remove(); }"
+  />
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Top-left: About Us -->
+  <div class="corner-widget corner-left" id="aboutWidget">
+    <button
+      type="button"
+      class="about-btn"
+      id="aboutBtn"
+      aria-expanded="false"
+      aria-controls="aboutPanel"
+    >
+      About Us
+    </button>
+
+    <section class="panel" id="aboutPanel" aria-label="About Us">
+      <h2>About Us</h2>
+      <p>
+        What started as a simple sketch of a starry swirl backdrop, a one-hour-a-week rhythm, and a fan's urge to actually play the Ancient Language grew into <strong>Words of Alagaësia</strong>—built from the browser up by Darkstar021213 on GitHub Pages with no bloat or heavy setup. Our roots were practical and scrappy: uploading the compendium straight from a phone, wiring the dictionary and duel bot to the same vocabulary, keeping links in the same tab, swapping out the Dev panel for manual commits, and anchoring the magic in Christopher Paolini's own ward rule—"Shield me/us from harm, but no more than I desire"—so every word you add now is both lore and a real edge in battle.
+      </p>
+      <div class="panel-sign">-Darkstar021213</div>
+    </section>
+  </div>
+
+  <!-- Top-right: What Is This Game? -->
+  <div class="corner-widget corner-right" id="pitchWidget">
+    <button
+      type="button"
+      class="pitch-btn"
+      id="pitchBtn"
+      aria-expanded="false"
+      aria-controls="pitchPanel"
+    >
+      <span class="pitch-icon" aria-hidden="true">&#10022;</span>
+      <span>What Is This Game?</span>
+    </button>
+
+    <section class="panel" id="pitchPanel" aria-label="What Is This Game?">
+      <h2>What Is This Game?</h2>
+      <p>
+        <strong>Words of Alagaësia</strong> is a lightweight, browser-based <em>Inheritance Cycle</em> fan game where lore meets tactical spellcasting—no heavy menus, no bloated setup, just words and stamina.
+      </p>
+      <p>
+        Step into the Ancient Language and test whether precision beats brute force. Look up vocabulary in the compendium, then take what you learn into turn-based duels where wards have energy ceilings, phrasing matters, and overextending drains you dry. Built as a lean, GitHub Pages-ready web project, it aims to make canon-inspired magic actually <em>playable</em>—turning passive reading into sharp, memorable duels you can expand over time.
+      </p>
+      <div class="panel-sign">Darkstar021213</div>
+    </section>
+  </div>
+
+  <main class="hub-stage">
+    <div class="hub-spacer" aria-hidden="true"></div>
+
+    <div class="hub">
+      <div class="eyebrow">Inheritance Cycle Fan Game</div>
+      <h1>Words of Alagaësia</h1>
+      <p class="tagline">Learn the tongue. Bind your wards. Outlast the bot.</p>
+
+      <nav class="menu-stack" aria-label="Main navigation">
+        <a class="menu-box" href="compendium.html">Learn the Ancient Language</a>
+        <a class="menu-box" href="battle.html">Have a spellcaster's battle</a>
+        <a class="menu-box" href="books.html">Read the books</a>
+      </nav>
+    </div>
+
+    <footer class="page-footer">
+      <p class="quote">"The world is round," he whispered. "The sky is hollow and the world is round."</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const aboutWidget = document.getElementById("aboutWidget");
+      const aboutBtn = document.getElementById("aboutBtn");
+      const aboutPanel = document.getElementById("aboutPanel");
+
+      const pitchWidget = document.getElementById("pitchWidget");
+      const pitchBtn = document.getElementById("pitchBtn");
+      const pitchPanel = document.getElementById("pitchPanel");
+
+      const menuBoxes = Array.from(document.querySelectorAll(".menu-box"));
+
+      function closeAll() {
+        aboutPanel.classList.remove("is-open");
+        aboutBtn.setAttribute("aria-expanded", "false");
+        pitchPanel.classList.remove("is-open");
+        pitchBtn.setAttribute("aria-expanded", "false");
+      }
+
+      aboutBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        const willOpen = !aboutPanel.classList.contains("is-open");
+        closeAll();
+        if (willOpen) {
+          aboutPanel.classList.add("is-open");
+          aboutBtn.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      pitchBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        const willOpen = !pitchPanel.classList.contains("is-open");
+        closeAll();
+        if (willOpen) {
+          pitchPanel.classList.add("is-open");
+          pitchBtn.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      menuBoxes.forEach(function (box) {
+        box.addEventListener("pointerdown", function () {
+          menuBoxes.forEach(function (item) {
+            item.classList.toggle("is-active", item === box);
+          });
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!aboutWidget.contains(event.target) && !pitchWidget.contains(event.target)) {
+          closeAll();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeAll();
+          menuBoxes.forEach(function (item) {
+            item.classList.remove("is-active");
+          });
+        }
+      });
+
+      window.addEventListener("pageshow", function () {
+        menuBoxes.forEach(function (item) {
+          item.classList.remove("is-active");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
